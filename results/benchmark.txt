@@ -1,0 +1,104 @@
+Hybrid Search RAG Benchmark Report
+========================================================================
+Docs: 34 | Chunks: 34 | Questions: 40 {'exact_term': 14, 'paraphrase': 14, 'multi_hop': 6, 'mixed': 6}
+Dense backend: local_lsa_svd (dim=20) | Reranker: local_overlap | RRF k=60 | BM25 k1=1.5, b=0.75
+
+Overall Results (top_k=5)
+------------------------------------------------------------------------
+Retriever          Hit@1   Hit@3   Hit@5     MRR   Mean ms    P95 ms
+bm25               0.900   0.975   1.000   0.940     0.135     0.060
+vector             0.525   0.775   0.875   0.661     2.819     7.082
+hybrid_rrf         0.750   0.875   0.950   0.823     2.088     5.999
+hybrid_rerank      0.875   0.925   0.975   0.904    10.041    18.544
+
+MRR / Hit@1 / Hit@5 by Query Type
+------------------------------------------------------------------------
+[exact_term]
+  bm25             n=14  Hit@1=1.000  Hit@3=1.000  Hit@5=1.000  MRR=1.000
+  vector           n=14  Hit@1=0.857  Hit@3=1.000  Hit@5=1.000  MRR=0.917
+  hybrid_rrf       n=14  Hit@1=0.929  Hit@3=1.000  Hit@5=1.000  MRR=0.964
+  hybrid_rerank    n=14  Hit@1=1.000  Hit@3=1.000  Hit@5=1.000  MRR=1.000
+[paraphrase]
+  bm25             n=14  Hit@1=0.786  Hit@3=0.929  Hit@5=1.000  MRR=0.875
+  vector           n=14  Hit@1=0.214  Hit@3=0.500  Hit@5=0.714  MRR=0.399
+  hybrid_rrf       n=14  Hit@1=0.571  Hit@3=0.714  Hit@5=0.857  MRR=0.667
+  hybrid_rerank    n=14  Hit@1=0.786  Hit@3=0.857  Hit@5=0.929  MRR=0.827
+[multi_hop]
+  bm25             n=6   Hit@1=1.000  Hit@3=1.000  Hit@5=1.000  MRR=1.000
+  vector           n=6   Hit@1=0.667  Hit@3=1.000  Hit@5=1.000  MRR=0.806
+  hybrid_rrf       n=6   Hit@1=1.000  Hit@3=1.000  Hit@5=1.000  MRR=1.000
+  hybrid_rerank    n=6   Hit@1=1.000  Hit@3=1.000  Hit@5=1.000  MRR=1.000
+[mixed]
+  bm25             n=6   Hit@1=0.833  Hit@3=1.000  Hit@5=1.000  MRR=0.889
+  vector           n=6   Hit@1=0.333  Hit@3=0.667  Hit@5=0.833  MRR=0.533
+  hybrid_rrf       n=6   Hit@1=0.500  Hit@3=0.833  Hit@5=1.000  MRR=0.681
+  hybrid_rerank    n=6   Hit@1=0.667  Hit@3=0.833  Hit@5=1.000  MRR=0.764
+
+Side-by-Side Worked Examples: Hybrid RRF Beat Both Single Retrievers
+------------------------------------------------------------------------
+- pp-13 (paraphrase): "let users upload huge videos directly to cloud storage without routing through my backend"
+  expected:      ['s3-presigned-urls']
+  bm25:          rank=2 top3=['prometheus-alert-slo', 's3-presigned-urls', 'blue-green-canary-deploys']
+  vector:        rank=3 top3=['pg-stat-activity-locks', 'terraform-state-locking', 's3-presigned-urls']
+  hybrid_rrf:    rank=1 top3=['s3-presigned-urls', 'pg-stat-activity-locks', 'terraform-state-locking']
+  hybrid_rerank: rank=1 top3=['s3-presigned-urls', 'prometheus-alert-slo', 'python-asyncio-blocking']
+
+Side-by-Side Worked Examples: Vector Missed, Hybrid Hit
+------------------------------------------------------------------------
+- mx-05 (mixed): "stop two engineers from running terraform apply at the same time"
+  expected:      ['terraform-state-locking']
+  bm25:          rank=1 top3=['terraform-state-locking', 'eaddrinuse-port-conflict', 'oauth2-pkce-flow']
+  vector:        rank=None top3=['pg-stat-activity-locks', 'oauth2-pkce-flow', 'webhook-hmac-verification']
+  hybrid_rrf:    rank=3 top3=['oauth2-pkce-flow', 'eaddrinuse-port-conflict', 'terraform-state-locking']
+  hybrid_rerank: rank=4 top3=['oauth2-pkce-flow', 'eaddrinuse-port-conflict', 'http-409-conflict-etag']
+- pp-11 (paraphrase): "prevent charging a customer credit card twice after a dropped network call"
+  expected:      ['idempotency-keys-payments']
+  bm25:          rank=1 top3=['idempotency-keys-payments', 'err-timed-out-client', 'grpc-deadline-exceeded']
+  vector:        rank=None top3=['postgres-wal-replication', 'http-409-conflict-etag', 'webhook-hmac-verification']
+  hybrid_rrf:    rank=3 top3=['postgres-wal-replication', 'webhook-hmac-verification', 'idempotency-keys-payments']
+  hybrid_rerank: rank=1 top3=['idempotency-keys-payments', 'postgres-wal-replication', 'webhook-hmac-verification']
+- pp-14 (paraphrase): "gradually move a small fraction of production visitors to a new software version"
+  expected:      ['blue-green-canary-deploys']
+  bm25:          rank=1 top3=['blue-green-canary-deploys', 'redis-cache-stampede', 'http-409-conflict-etag']
+  vector:        rank=None top3=['prometheus-alert-slo', 'redis-eviction-policies', 'terraform-state-locking']
+  hybrid_rrf:    rank=4 top3=['terraform-state-locking', 'prometheus-alert-slo', 'redis-cache-stampede']
+  hybrid_rerank: rank=1 top3=['blue-green-canary-deploys', 'prometheus-alert-slo', 'terraform-state-locking']
+- et-04 (exact_term): "SQLSTATE 23505"
+  expected:      ['sqlstate-23505-unique']
+  bm25:          rank=1 top3=['sqlstate-23505-unique', 'blue-green-canary-deploys', 'circuit-breaker-pattern']
+  vector:        rank=2 top3=['terraform-state-locking', 'sqlstate-23505-unique', 'pg-stat-activity-locks']
+  hybrid_rrf:    rank=1 top3=['sqlstate-23505-unique', 'terraform-state-locking', 'pg-stat-activity-locks']
+  hybrid_rerank: rank=1 top3=['sqlstate-23505-unique', 'terraform-state-locking', 'pg-stat-activity-locks']
+
+Honest Cases: Hybrid Hurt vs Best Single Retriever
+------------------------------------------------------------------------
+- et-01 (exact_term): "HTTP 429 MAX_RETRY_ATTEMPTS"
+  expected:      ['http-429-rate-limit']
+  bm25:          rank=1 top3=['http-429-rate-limit', 'http-409-conflict-etag', 'err-timed-out-client']
+  vector:        rank=3 top3=['http-409-conflict-etag', 'err-timed-out-client', 'http-429-rate-limit']
+  hybrid_rrf:    rank=2 top3=['http-409-conflict-etag', 'http-429-rate-limit', 'err-timed-out-client']
+  hybrid_rerank: rank=1 top3=['http-429-rate-limit', 'http-409-conflict-etag', 'err-timed-out-client']
+- mx-01 (mixed): "why is my pod showing CrashLoopBackOff because the startup takes too long"
+  expected:      ['k8s-crashloopbackoff']
+  bm25:          rank=3 top3=['k8s-readiness-liveness', 'k8s-hpa-autoscaling', 'k8s-crashloopbackoff']
+  vector:        rank=5 top3=['k8s-hpa-autoscaling', 'k8s-oomkilled-sigkill', 'k8s-readiness-liveness']
+  hybrid_rrf:    rank=4 top3=['k8s-hpa-autoscaling', 'k8s-readiness-liveness', 'k8s-oomkilled-sigkill']
+  hybrid_rerank: rank=3 top3=['k8s-readiness-liveness', 'err-connection-refused', 'k8s-crashloopbackoff']
+- mx-03 (mixed): "what Redis maxmemory-policy should I pick for an ephemeral cache vs durable queue"
+  expected:      ['redis-eviction-policies']
+  bm25:          rank=1 top3=['redis-eviction-policies', 'redis-cache-stampede', 'cors-preflight-config']
+  vector:        rank=2 top3=['redis-cache-stampede', 'redis-eviction-policies', 'jwt-token-validation']
+  hybrid_rrf:    rank=2 top3=['redis-cache-stampede', 'redis-eviction-policies', 'http-429-rate-limit']
+  hybrid_rerank: rank=1 top3=['redis-eviction-policies', 'redis-cache-stampede', 'cors-preflight-config']
+- mx-05 (mixed): "stop two engineers from running terraform apply at the same time"
+  expected:      ['terraform-state-locking']
+  bm25:          rank=1 top3=['terraform-state-locking', 'eaddrinuse-port-conflict', 'oauth2-pkce-flow']
+  vector:        rank=None top3=['pg-stat-activity-locks', 'oauth2-pkce-flow', 'webhook-hmac-verification']
+  hybrid_rrf:    rank=3 top3=['oauth2-pkce-flow', 'eaddrinuse-port-conflict', 'terraform-state-locking']
+  hybrid_rerank: rank=4 top3=['oauth2-pkce-flow', 'eaddrinuse-port-conflict', 'http-409-conflict-etag']
+
+Sample Grounded Answer (winner=bm25)
+------------------------------------------------------------------------
+Q: why is my pod showing CrashLoopBackOff because the startup takes too long
+A: Never fail a liveness probe solely because an external downstream dependency is unreachable, or you will trigger cascading restarts across the whole fleet. [k8s-readiness-liveness] A readinessProbe removes a pod from Service endpoints when it cannot handle traffic, while a livenessProbe restarts a wedged container process. [k8s-readiness-liveness] Keep readiness checks lightweight, such as confirming local worker pools and critical startup state. [k8s-readiness-liveness]
+Citations: ['k8s-readiness-liveness']

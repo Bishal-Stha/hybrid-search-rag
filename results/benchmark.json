@@ -1,0 +1,3824 @@
+{
+  "metadata": {
+    "num_docs": 34,
+    "num_chunks": 34,
+    "num_questions": 40,
+    "query_type_counts": {
+      "exact_term": 14,
+      "paraphrase": 14,
+      "multi_hop": 6,
+      "mixed": 6
+    },
+    "dense_backend": "local_lsa_svd",
+    "dense_dim": 20,
+    "rerank_backend": "local_overlap",
+    "rrf_k": 60,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "candidate_k": 20,
+    "top_k": 5,
+    "warmup": 5,
+    "repeats": 3
+  },
+  "winner": "bm25",
+  "results": {
+    "bm25": {
+      "name": "bm25",
+      "overall": {
+        "n": 40,
+        "hit_at_1": 0.9,
+        "hit_at_3": 0.975,
+        "hit_at_5": 1.0,
+        "mrr": 0.9396
+      },
+      "by_query_type": {
+        "exact_term": {
+          "n": 14,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "paraphrase": {
+          "n": 14,
+          "hit_at_1": 0.7857,
+          "hit_at_3": 0.9286,
+          "hit_at_5": 1.0,
+          "mrr": 0.875
+        },
+        "multi_hop": {
+          "n": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "mixed": {
+          "n": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.8889
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 0.1351,
+        "p95_ms": 0.0603,
+        "min_ms": 0.0166,
+        "max_ms": 12.06,
+        "n": 120
+      },
+      "per_query": [
+        {
+          "query_id": "et-01",
+          "query": "HTTP 429 MAX_RETRY_ATTEMPTS",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "http-409-conflict-etag",
+            "err-timed-out-client",
+            "tls-rx-record-too-long",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-02",
+          "query": "ERR_TIMED_OUT read_timeout_ms",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-timed-out-client"
+          ],
+          "retrieved_doc_ids": [
+            "err-timed-out-client",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-03",
+          "query": "pg_stat_activity pg_cancel_backend",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-04",
+          "query": "SQLSTATE 23505",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "sqlstate-23505-unique",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-05",
+          "query": "autovacuum_vacuum_scale_factor n_dead_tup",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-06",
+          "query": "max_slot_wal_keep_size",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-wal-replication",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-07",
+          "query": "code_challenge_method=S256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-08",
+          "query": "OOMKilled SIGKILL 137",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-09",
+          "query": "DEADLINE_EXCEEDED",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "grpc-deadline-exceeded"
+          ],
+          "retrieved_doc_ids": [
+            "grpc-deadline-exceeded",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-10",
+          "query": "EADDRINUSE SO_REUSEADDR",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "eaddrinuse-port-conflict"
+          ],
+          "retrieved_doc_ids": [
+            "eaddrinuse-port-conflict",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-11",
+          "query": "ERR_CONNECTION_REFUSED RST",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-connection-refused"
+          ],
+          "retrieved_doc_ids": [
+            "err-connection-refused",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-12",
+          "query": "SSL_ERROR_RX_RECORD_TOO_LONG",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "tls-rx-record-too-long"
+          ],
+          "retrieved_doc_ids": [
+            "tls-rx-record-too-long",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-13",
+          "query": "PYTHONASYNCIODEBUG=1",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-14",
+          "query": "hmac.compare_digest X-Signature-256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "webhook-hmac-verification"
+          ],
+          "retrieved_doc_ids": [
+            "webhook-hmac-verification",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "cors-preflight-config",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-01",
+          "query": "how do we slow down callers when they hit our quota too fast",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "redis-cache-stampede",
+            "postgres-vacuum-bloat",
+            "err-timed-out-client",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-02",
+          "query": "finding which database session is blocking other queries",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "redis-eviction-policies",
+            "http-409-conflict-etag",
+            "redis-cache-stampede",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-03",
+          "query": "table storage keeps growing after lots of row updates and deletes",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "docker-multistage-builds",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-04",
+          "query": "what order should columns go in when creating a multi-column database key",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-btree-indexes"
+          ],
+          "retrieved_doc_ids": [
+            "idempotency-keys-payments",
+            "oauth2-pkce-flow",
+            "err-timed-out-client",
+            "postgres-btree-indexes",
+            "docker-multistage-builds"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "pp-05",
+          "query": "how do standbys stay synchronized with changes on the primary database",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "sqlstate-23505-unique",
+            "postgres-wal-replication",
+            "http-409-conflict-etag",
+            "blue-green-canary-deploys",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "pp-06",
+          "query": "safe way for a mobile app without a secret to sign users in",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "idempotency-keys-payments",
+            "prometheus-alert-slo",
+            "webhook-hmac-verification",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-07",
+          "query": "stopping forged form submissions sent from another website via browser cookies",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "csrf-samesite-protection"
+          ],
+          "retrieved_doc_ids": [
+            "csrf-samesite-protection",
+            "s3-presigned-urls",
+            "webhook-hmac-verification",
+            "eaddrinuse-port-conflict",
+            "postgres-wal-replication"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-08",
+          "query": "avoid giving every engineer admin access by scoping permissions to jobs",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "rbac-policy-design"
+          ],
+          "retrieved_doc_ids": [
+            "rbac-policy-design",
+            "jwt-token-validation",
+            "postgres-wal-replication",
+            "http-429-rate-limit",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-09",
+          "query": "keep a pod out of load balancing during startup without rebooting the process",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "k8s-readiness-liveness"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "k8s-hpa-autoscaling",
+            "err-connection-refused",
+            "jwt-token-validation",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-10",
+          "query": "stop calling a broken third-party vendor so worker threads stay free",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "circuit-breaker-pattern"
+          ],
+          "retrieved_doc_ids": [
+            "circuit-breaker-pattern",
+            "eaddrinuse-port-conflict",
+            "postgres-wal-replication",
+            "k8s-readiness-liveness",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-11",
+          "query": "prevent charging a customer credit card twice after a dropped network call",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "idempotency-keys-payments",
+            "err-timed-out-client",
+            "grpc-deadline-exceeded",
+            "circuit-breaker-pattern",
+            "webhook-hmac-verification"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-12",
+          "query": "everyone misses the in-memory store simultaneously when a popular key expires",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "redis-cache-stampede"
+          ],
+          "retrieved_doc_ids": [
+            "redis-cache-stampede",
+            "oauth2-pkce-flow",
+            "err-timed-out-client",
+            "idempotency-keys-payments",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-13",
+          "query": "let users upload huge videos directly to cloud storage without routing through my backend",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "prometheus-alert-slo",
+            "s3-presigned-urls",
+            "blue-green-canary-deploys",
+            "python-asyncio-blocking",
+            "docker-multistage-builds"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "pp-14",
+          "query": "gradually move a small fraction of production visitors to a new software version",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "blue-green-canary-deploys"
+          ],
+          "retrieved_doc_ids": [
+            "blue-green-canary-deploys",
+            "redis-cache-stampede",
+            "http-409-conflict-etag",
+            "terraform-state-locking",
+            "circuit-breaker-pattern"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-01",
+          "query": "preventing double charges when retrying rate-limited POST API calls",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-429-rate-limit",
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "err-timed-out-client",
+            "redis-cache-stampede",
+            "http-409-conflict-etag",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-02",
+          "query": "browser cross-origin uploads to object storage without exposing credentials",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "cors-preflight-config",
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "s3-presigned-urls",
+            "cors-preflight-config",
+            "docker-multistage-builds",
+            "csrf-samesite-protection",
+            "oauth2-pkce-flow"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-03",
+          "query": "tuning container memory limits and pod autoscaling stabilization during traffic bursts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "docker-multistage-builds",
+            "k8s-readiness-liveness",
+            "blue-green-canary-deploys"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-04",
+          "query": "debugging slow requests with distributed trace correlation and event loop starvation",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "structured-logging-trace",
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "cors-preflight-config",
+            "structured-logging-trace",
+            "dns-nxdomain-resolution",
+            "s3-presigned-urls"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-05",
+          "query": "securing API authentication with short-lived tokens and public client authorization",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "jwt-token-validation",
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "jwt-token-validation",
+            "http-429-rate-limit",
+            "structured-logging-trace",
+            "s3-presigned-urls"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-06",
+          "query": "stopping concurrent edits from overwriting data in APIs and database inserts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-409-conflict-etag",
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "redis-cache-stampede",
+            "dns-nxdomain-resolution",
+            "err-timed-out-client",
+            "k8s-crashloopbackoff"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-01",
+          "query": "why is my pod showing CrashLoopBackOff because the startup takes too long",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "k8s-crashloopbackoff"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "k8s-hpa-autoscaling",
+            "k8s-crashloopbackoff",
+            "err-connection-refused",
+            "http-429-rate-limit"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "mx-02",
+          "query": "how to avoid stale entries during JWKS rotation for RS256 signed tokens",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "jwt-token-validation"
+          ],
+          "retrieved_doc_ids": [
+            "jwt-token-validation",
+            "structured-logging-trace",
+            "redis-eviction-policies",
+            "sqlstate-23505-unique",
+            "http-429-rate-limit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-03",
+          "query": "what Redis maxmemory-policy should I pick for an ephemeral cache vs durable queue",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "redis-eviction-policies"
+          ],
+          "retrieved_doc_ids": [
+            "redis-eviction-policies",
+            "redis-cache-stampede",
+            "cors-preflight-config",
+            "s3-presigned-urls",
+            "oauth2-pkce-flow"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-04",
+          "query": "why does CoreDNS keep returning NXDOMAIN inside my cluster",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "dns-nxdomain-resolution"
+          ],
+          "retrieved_doc_ids": [
+            "dns-nxdomain-resolution",
+            "http-409-conflict-etag",
+            "err-connection-refused",
+            "grpc-deadline-exceeded",
+            "structured-logging-trace"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-05",
+          "query": "stop two engineers from running terraform apply at the same time",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "terraform-state-locking"
+          ],
+          "retrieved_doc_ids": [
+            "terraform-state-locking",
+            "eaddrinuse-port-conflict",
+            "oauth2-pkce-flow",
+            "http-409-conflict-etag",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-06",
+          "query": "how to reduce image CVE surface using Docker BuildKit multi-stage builds",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "docker-multistage-builds"
+          ],
+          "retrieved_doc_ids": [
+            "docker-multistage-builds",
+            "blue-green-canary-deploys",
+            "sqlstate-23505-unique",
+            "webhook-hmac-verification",
+            "cors-preflight-config"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    "vector": {
+      "name": "vector",
+      "overall": {
+        "n": 40,
+        "hit_at_1": 0.525,
+        "hit_at_3": 0.775,
+        "hit_at_5": 0.875,
+        "mrr": 0.6612
+      },
+      "by_query_type": {
+        "exact_term": {
+          "n": 14,
+          "hit_at_1": 0.8571,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.9167
+        },
+        "paraphrase": {
+          "n": 14,
+          "hit_at_1": 0.2143,
+          "hit_at_3": 0.5,
+          "hit_at_5": 0.7143,
+          "mrr": 0.3988
+        },
+        "multi_hop": {
+          "n": 6,
+          "hit_at_1": 0.6667,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.8056
+        },
+        "mixed": {
+          "n": 6,
+          "hit_at_1": 0.3333,
+          "hit_at_3": 0.6667,
+          "hit_at_5": 0.8333,
+          "mrr": 0.5333
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 2.819,
+        "p95_ms": 7.0816,
+        "min_ms": 1.14,
+        "max_ms": 11.5147,
+        "n": 120
+      },
+      "per_query": [
+        {
+          "query_id": "et-01",
+          "query": "HTTP 429 MAX_RETRY_ATTEMPTS",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "err-timed-out-client",
+            "http-429-rate-limit",
+            "tls-rx-record-too-long",
+            "grpc-deadline-exceeded"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "et-02",
+          "query": "ERR_TIMED_OUT read_timeout_ms",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-timed-out-client"
+          ],
+          "retrieved_doc_ids": [
+            "err-timed-out-client",
+            "tls-rx-record-too-long",
+            "blue-green-canary-deploys",
+            "k8s-crashloopbackoff",
+            "circuit-breaker-pattern"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-03",
+          "query": "pg_stat_activity pg_cancel_backend",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "postgres-vacuum-bloat",
+            "postgres-wal-replication",
+            "terraform-state-locking",
+            "postgres-btree-indexes"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-04",
+          "query": "SQLSTATE 23505",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "terraform-state-locking",
+            "sqlstate-23505-unique",
+            "pg-stat-activity-locks",
+            "circuit-breaker-pattern",
+            "postgres-wal-replication"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "et-05",
+          "query": "autovacuum_vacuum_scale_factor n_dead_tup",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "postgres-btree-indexes",
+            "postgres-wal-replication",
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-06",
+          "query": "max_slot_wal_keep_size",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-wal-replication",
+            "postgres-vacuum-bloat",
+            "s3-presigned-urls",
+            "blue-green-canary-deploys",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-07",
+          "query": "code_challenge_method=S256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "webhook-hmac-verification",
+            "grpc-deadline-exceeded",
+            "jwt-token-validation",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-08",
+          "query": "OOMKilled SIGKILL 137",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-crashloopbackoff",
+            "k8s-hpa-autoscaling",
+            "docker-multistage-builds",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-09",
+          "query": "DEADLINE_EXCEEDED",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "grpc-deadline-exceeded"
+          ],
+          "retrieved_doc_ids": [
+            "grpc-deadline-exceeded",
+            "http-429-rate-limit",
+            "k8s-oomkilled-sigkill",
+            "err-timed-out-client",
+            "postgres-vacuum-bloat"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-10",
+          "query": "EADDRINUSE SO_REUSEADDR",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "eaddrinuse-port-conflict"
+          ],
+          "retrieved_doc_ids": [
+            "eaddrinuse-port-conflict",
+            "tls-rx-record-too-long",
+            "postgres-btree-indexes",
+            "k8s-readiness-liveness",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-11",
+          "query": "ERR_CONNECTION_REFUSED RST",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-connection-refused"
+          ],
+          "retrieved_doc_ids": [
+            "err-connection-refused",
+            "tls-rx-record-too-long",
+            "err-timed-out-client",
+            "postgres-wal-replication",
+            "pg-stat-activity-locks"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-12",
+          "query": "SSL_ERROR_RX_RECORD_TOO_LONG",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "tls-rx-record-too-long"
+          ],
+          "retrieved_doc_ids": [
+            "tls-rx-record-too-long",
+            "err-connection-refused",
+            "err-timed-out-client",
+            "postgres-wal-replication",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-13",
+          "query": "PYTHONASYNCIODEBUG=1",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "webhook-hmac-verification",
+            "k8s-hpa-autoscaling",
+            "cors-preflight-config",
+            "s3-presigned-urls"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-14",
+          "query": "hmac.compare_digest X-Signature-256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "webhook-hmac-verification"
+          ],
+          "retrieved_doc_ids": [
+            "webhook-hmac-verification",
+            "jwt-token-validation",
+            "oauth2-pkce-flow",
+            "postgres-btree-indexes",
+            "structured-logging-trace"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-01",
+          "query": "how do we slow down callers when they hit our quota too fast",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "prometheus-alert-slo",
+            "circuit-breaker-pattern",
+            "postgres-vacuum-bloat",
+            "postgres-btree-indexes",
+            "blue-green-canary-deploys"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "pp-02",
+          "query": "finding which database session is blocking other queries",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "redis-cache-stampede",
+            "python-asyncio-blocking",
+            "redis-eviction-policies",
+            "pg-stat-activity-locks",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "pp-03",
+          "query": "table storage keeps growing after lots of row updates and deletes",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "postgres-btree-indexes",
+            "blue-green-canary-deploys",
+            "http-409-conflict-etag",
+            "postgres-wal-replication"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-04",
+          "query": "what order should columns go in when creating a multi-column database key",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-btree-indexes"
+          ],
+          "retrieved_doc_ids": [
+            "docker-multistage-builds",
+            "idempotency-keys-payments",
+            "structured-logging-trace",
+            "jwt-token-validation",
+            "blue-green-canary-deploys"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "pp-05",
+          "query": "how do standbys stay synchronized with changes on the primary database",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "blue-green-canary-deploys",
+            "k8s-crashloopbackoff",
+            "postgres-wal-replication",
+            "sqlstate-23505-unique"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "pp-06",
+          "query": "safe way for a mobile app without a secret to sign users in",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "sqlstate-23505-unique",
+            "idempotency-keys-payments",
+            "blue-green-canary-deploys",
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "pp-07",
+          "query": "stopping forged form submissions sent from another website via browser cookies",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "csrf-samesite-protection"
+          ],
+          "retrieved_doc_ids": [
+            "s3-presigned-urls",
+            "csrf-samesite-protection",
+            "jwt-token-validation",
+            "oauth2-pkce-flow",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "pp-08",
+          "query": "avoid giving every engineer admin access by scoping permissions to jobs",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "rbac-policy-design"
+          ],
+          "retrieved_doc_ids": [
+            "rbac-policy-design",
+            "cors-preflight-config",
+            "jwt-token-validation",
+            "structured-logging-trace",
+            "redis-cache-stampede"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-09",
+          "query": "keep a pod out of load balancing during startup without rebooting the process",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "k8s-readiness-liveness"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "err-connection-refused",
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-10",
+          "query": "stop calling a broken third-party vendor so worker threads stay free",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "circuit-breaker-pattern"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "circuit-breaker-pattern",
+            "eaddrinuse-port-conflict",
+            "err-connection-refused",
+            "blue-green-canary-deploys"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "pp-11",
+          "query": "prevent charging a customer credit card twice after a dropped network call",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-wal-replication",
+            "http-409-conflict-etag",
+            "webhook-hmac-verification",
+            "k8s-hpa-autoscaling",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "pp-12",
+          "query": "everyone misses the in-memory store simultaneously when a popular key expires",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "redis-cache-stampede"
+          ],
+          "retrieved_doc_ids": [
+            "redis-eviction-policies",
+            "redis-cache-stampede",
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "pp-13",
+          "query": "let users upload huge videos directly to cloud storage without routing through my backend",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "terraform-state-locking",
+            "s3-presigned-urls",
+            "jwt-token-validation",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "pp-14",
+          "query": "gradually move a small fraction of production visitors to a new software version",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "blue-green-canary-deploys"
+          ],
+          "retrieved_doc_ids": [
+            "prometheus-alert-slo",
+            "redis-eviction-policies",
+            "terraform-state-locking",
+            "err-timed-out-client",
+            "dns-nxdomain-resolution"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "mh-01",
+          "query": "preventing double charges when retrying rate-limited POST API calls",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-429-rate-limit",
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "circuit-breaker-pattern",
+            "redis-cache-stampede",
+            "terraform-state-locking",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-02",
+          "query": "browser cross-origin uploads to object storage without exposing credentials",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "cors-preflight-config",
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "csrf-samesite-protection",
+            "s3-presigned-urls",
+            "cors-preflight-config",
+            "jwt-token-validation",
+            "oauth2-pkce-flow"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "mh-03",
+          "query": "tuning container memory limits and pod autoscaling stabilization during traffic bursts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling",
+            "k8s-readiness-liveness",
+            "docker-multistage-builds",
+            "redis-eviction-policies"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-04",
+          "query": "debugging slow requests with distributed trace correlation and event loop starvation",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "structured-logging-trace",
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "k8s-hpa-autoscaling",
+            "s3-presigned-urls",
+            "prometheus-alert-slo",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-05",
+          "query": "securing API authentication with short-lived tokens and public client authorization",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "jwt-token-validation",
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "jwt-token-validation",
+            "s3-presigned-urls",
+            "oauth2-pkce-flow",
+            "err-timed-out-client",
+            "webhook-hmac-verification"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-06",
+          "query": "stopping concurrent edits from overwriting data in APIs and database inserts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-409-conflict-etag",
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "terraform-state-locking",
+            "redis-cache-stampede",
+            "http-409-conflict-etag",
+            "sqlstate-23505-unique",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "mx-01",
+          "query": "why is my pod showing CrashLoopBackOff because the startup takes too long",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "k8s-crashloopbackoff"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "k8s-readiness-liveness",
+            "err-connection-refused",
+            "k8s-crashloopbackoff"
+          ],
+          "first_relevant_rank": 5,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.2
+        },
+        {
+          "query_id": "mx-02",
+          "query": "how to avoid stale entries during JWKS rotation for RS256 signed tokens",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "jwt-token-validation"
+          ],
+          "retrieved_doc_ids": [
+            "structured-logging-trace",
+            "jwt-token-validation",
+            "redis-cache-stampede",
+            "s3-presigned-urls",
+            "sqlstate-23505-unique"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "mx-03",
+          "query": "what Redis maxmemory-policy should I pick for an ephemeral cache vs durable queue",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "redis-eviction-policies"
+          ],
+          "retrieved_doc_ids": [
+            "redis-cache-stampede",
+            "redis-eviction-policies",
+            "jwt-token-validation",
+            "http-429-rate-limit",
+            "rbac-policy-design"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "mx-04",
+          "query": "why does CoreDNS keep returning NXDOMAIN inside my cluster",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "dns-nxdomain-resolution"
+          ],
+          "retrieved_doc_ids": [
+            "dns-nxdomain-resolution",
+            "err-connection-refused",
+            "structured-logging-trace",
+            "python-asyncio-blocking",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-05",
+          "query": "stop two engineers from running terraform apply at the same time",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "terraform-state-locking"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "oauth2-pkce-flow",
+            "webhook-hmac-verification",
+            "eaddrinuse-port-conflict",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "mx-06",
+          "query": "how to reduce image CVE surface using Docker BuildKit multi-stage builds",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "docker-multistage-builds"
+          ],
+          "retrieved_doc_ids": [
+            "docker-multistage-builds",
+            "structured-logging-trace",
+            "prometheus-alert-slo",
+            "idempotency-keys-payments",
+            "tls-rx-record-too-long"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "name": "hybrid_rrf",
+      "overall": {
+        "n": 40,
+        "hit_at_1": 0.75,
+        "hit_at_3": 0.875,
+        "hit_at_5": 0.95,
+        "mrr": 0.8229
+      },
+      "by_query_type": {
+        "exact_term": {
+          "n": 14,
+          "hit_at_1": 0.9286,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.9643
+        },
+        "paraphrase": {
+          "n": 14,
+          "hit_at_1": 0.5714,
+          "hit_at_3": 0.7143,
+          "hit_at_5": 0.8571,
+          "mrr": 0.6667
+        },
+        "multi_hop": {
+          "n": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "mixed": {
+          "n": 6,
+          "hit_at_1": 0.5,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 1.0,
+          "mrr": 0.6806
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 2.088,
+        "p95_ms": 5.9994,
+        "min_ms": 1.2095,
+        "max_ms": 6.6666,
+        "n": 120
+      },
+      "per_query": [
+        {
+          "query_id": "et-01",
+          "query": "HTTP 429 MAX_RETRY_ATTEMPTS",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "http-429-rate-limit",
+            "err-timed-out-client",
+            "tls-rx-record-too-long",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "et-02",
+          "query": "ERR_TIMED_OUT read_timeout_ms",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-timed-out-client"
+          ],
+          "retrieved_doc_ids": [
+            "err-timed-out-client",
+            "tls-rx-record-too-long",
+            "blue-green-canary-deploys",
+            "k8s-crashloopbackoff",
+            "circuit-breaker-pattern"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-03",
+          "query": "pg_stat_activity pg_cancel_backend",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "postgres-vacuum-bloat",
+            "postgres-wal-replication",
+            "terraform-state-locking",
+            "postgres-btree-indexes"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-04",
+          "query": "SQLSTATE 23505",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "sqlstate-23505-unique",
+            "terraform-state-locking",
+            "pg-stat-activity-locks",
+            "circuit-breaker-pattern",
+            "postgres-wal-replication"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-05",
+          "query": "autovacuum_vacuum_scale_factor n_dead_tup",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "postgres-btree-indexes",
+            "postgres-wal-replication",
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-06",
+          "query": "max_slot_wal_keep_size",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-wal-replication",
+            "postgres-vacuum-bloat",
+            "s3-presigned-urls",
+            "blue-green-canary-deploys",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-07",
+          "query": "code_challenge_method=S256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "webhook-hmac-verification",
+            "grpc-deadline-exceeded",
+            "jwt-token-validation",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-08",
+          "query": "OOMKilled SIGKILL 137",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-crashloopbackoff",
+            "k8s-hpa-autoscaling",
+            "docker-multistage-builds",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-09",
+          "query": "DEADLINE_EXCEEDED",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "grpc-deadline-exceeded"
+          ],
+          "retrieved_doc_ids": [
+            "grpc-deadline-exceeded",
+            "http-429-rate-limit",
+            "k8s-oomkilled-sigkill",
+            "err-timed-out-client",
+            "postgres-vacuum-bloat"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-10",
+          "query": "EADDRINUSE SO_REUSEADDR",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "eaddrinuse-port-conflict"
+          ],
+          "retrieved_doc_ids": [
+            "eaddrinuse-port-conflict",
+            "tls-rx-record-too-long",
+            "postgres-btree-indexes",
+            "k8s-readiness-liveness",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-11",
+          "query": "ERR_CONNECTION_REFUSED RST",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-connection-refused"
+          ],
+          "retrieved_doc_ids": [
+            "err-connection-refused",
+            "tls-rx-record-too-long",
+            "err-timed-out-client",
+            "postgres-wal-replication",
+            "pg-stat-activity-locks"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-12",
+          "query": "SSL_ERROR_RX_RECORD_TOO_LONG",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "tls-rx-record-too-long"
+          ],
+          "retrieved_doc_ids": [
+            "tls-rx-record-too-long",
+            "err-connection-refused",
+            "err-timed-out-client",
+            "postgres-wal-replication",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-13",
+          "query": "PYTHONASYNCIODEBUG=1",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "webhook-hmac-verification",
+            "k8s-hpa-autoscaling",
+            "cors-preflight-config",
+            "s3-presigned-urls"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-14",
+          "query": "hmac.compare_digest X-Signature-256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "webhook-hmac-verification"
+          ],
+          "retrieved_doc_ids": [
+            "webhook-hmac-verification",
+            "jwt-token-validation",
+            "oauth2-pkce-flow",
+            "postgres-btree-indexes",
+            "structured-logging-trace"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-01",
+          "query": "how do we slow down callers when they hit our quota too fast",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "prometheus-alert-slo",
+            "postgres-vacuum-bloat",
+            "circuit-breaker-pattern",
+            "err-timed-out-client",
+            "postgres-btree-indexes"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "pp-02",
+          "query": "finding which database session is blocking other queries",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "redis-cache-stampede",
+            "redis-eviction-policies",
+            "python-asyncio-blocking",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-03",
+          "query": "table storage keeps growing after lots of row updates and deletes",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "blue-green-canary-deploys",
+            "http-409-conflict-etag",
+            "circuit-breaker-pattern",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-04",
+          "query": "what order should columns go in when creating a multi-column database key",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-btree-indexes"
+          ],
+          "retrieved_doc_ids": [
+            "idempotency-keys-payments",
+            "docker-multistage-builds",
+            "redis-cache-stampede",
+            "err-timed-out-client",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "pp-05",
+          "query": "how do standbys stay synchronized with changes on the primary database",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "sqlstate-23505-unique",
+            "blue-green-canary-deploys",
+            "postgres-wal-replication",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "pp-06",
+          "query": "safe way for a mobile app without a secret to sign users in",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "idempotency-keys-payments",
+            "oauth2-pkce-flow",
+            "sqlstate-23505-unique",
+            "blue-green-canary-deploys",
+            "webhook-hmac-verification"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "pp-07",
+          "query": "stopping forged form submissions sent from another website via browser cookies",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "csrf-samesite-protection"
+          ],
+          "retrieved_doc_ids": [
+            "csrf-samesite-protection",
+            "s3-presigned-urls",
+            "oauth2-pkce-flow",
+            "postgres-wal-replication",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-08",
+          "query": "avoid giving every engineer admin access by scoping permissions to jobs",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "rbac-policy-design"
+          ],
+          "retrieved_doc_ids": [
+            "rbac-policy-design",
+            "jwt-token-validation",
+            "structured-logging-trace",
+            "redis-cache-stampede",
+            "http-429-rate-limit"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-09",
+          "query": "keep a pod out of load balancing during startup without rebooting the process",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "k8s-readiness-liveness"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "err-connection-refused",
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-10",
+          "query": "stop calling a broken third-party vendor so worker threads stay free",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "circuit-breaker-pattern"
+          ],
+          "retrieved_doc_ids": [
+            "circuit-breaker-pattern",
+            "k8s-readiness-liveness",
+            "eaddrinuse-port-conflict",
+            "docker-multistage-builds",
+            "terraform-state-locking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-11",
+          "query": "prevent charging a customer credit card twice after a dropped network call",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-wal-replication",
+            "webhook-hmac-verification",
+            "idempotency-keys-payments",
+            "http-409-conflict-etag",
+            "k8s-hpa-autoscaling"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "pp-12",
+          "query": "everyone misses the in-memory store simultaneously when a popular key expires",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "redis-cache-stampede"
+          ],
+          "retrieved_doc_ids": [
+            "redis-cache-stampede",
+            "jwt-token-validation",
+            "idempotency-keys-payments",
+            "oauth2-pkce-flow",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-13",
+          "query": "let users upload huge videos directly to cloud storage without routing through my backend",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "s3-presigned-urls",
+            "pg-stat-activity-locks",
+            "terraform-state-locking",
+            "python-asyncio-blocking",
+            "docker-multistage-builds"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-14",
+          "query": "gradually move a small fraction of production visitors to a new software version",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "blue-green-canary-deploys"
+          ],
+          "retrieved_doc_ids": [
+            "terraform-state-locking",
+            "prometheus-alert-slo",
+            "redis-cache-stampede",
+            "blue-green-canary-deploys",
+            "redis-eviction-policies"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "mh-01",
+          "query": "preventing double charges when retrying rate-limited POST API calls",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-429-rate-limit",
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "redis-cache-stampede",
+            "err-timed-out-client",
+            "circuit-breaker-pattern",
+            "terraform-state-locking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-02",
+          "query": "browser cross-origin uploads to object storage without exposing credentials",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "cors-preflight-config",
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "s3-presigned-urls",
+            "csrf-samesite-protection",
+            "cors-preflight-config",
+            "oauth2-pkce-flow",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-03",
+          "query": "tuning container memory limits and pod autoscaling stabilization during traffic bursts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "docker-multistage-builds",
+            "k8s-readiness-liveness",
+            "redis-eviction-policies"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-04",
+          "query": "debugging slow requests with distributed trace correlation and event loop starvation",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "structured-logging-trace",
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "s3-presigned-urls",
+            "k8s-hpa-autoscaling",
+            "prometheus-alert-slo",
+            "csrf-samesite-protection"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-05",
+          "query": "securing API authentication with short-lived tokens and public client authorization",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "jwt-token-validation",
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "jwt-token-validation",
+            "oauth2-pkce-flow",
+            "s3-presigned-urls",
+            "structured-logging-trace",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-06",
+          "query": "stopping concurrent edits from overwriting data in APIs and database inserts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-409-conflict-etag",
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "redis-cache-stampede",
+            "terraform-state-locking",
+            "k8s-crashloopbackoff",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-01",
+          "query": "why is my pod showing CrashLoopBackOff because the startup takes too long",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "k8s-crashloopbackoff"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-hpa-autoscaling",
+            "k8s-readiness-liveness",
+            "k8s-oomkilled-sigkill",
+            "k8s-crashloopbackoff",
+            "err-connection-refused"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "mx-02",
+          "query": "how to avoid stale entries during JWKS rotation for RS256 signed tokens",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "jwt-token-validation"
+          ],
+          "retrieved_doc_ids": [
+            "jwt-token-validation",
+            "structured-logging-trace",
+            "sqlstate-23505-unique",
+            "redis-cache-stampede",
+            "redis-eviction-policies"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-03",
+          "query": "what Redis maxmemory-policy should I pick for an ephemeral cache vs durable queue",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "redis-eviction-policies"
+          ],
+          "retrieved_doc_ids": [
+            "redis-cache-stampede",
+            "redis-eviction-policies",
+            "http-429-rate-limit",
+            "cors-preflight-config",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.5
+        },
+        {
+          "query_id": "mx-04",
+          "query": "why does CoreDNS keep returning NXDOMAIN inside my cluster",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "dns-nxdomain-resolution"
+          ],
+          "retrieved_doc_ids": [
+            "dns-nxdomain-resolution",
+            "err-connection-refused",
+            "structured-logging-trace",
+            "grpc-deadline-exceeded",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-05",
+          "query": "stop two engineers from running terraform apply at the same time",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "terraform-state-locking"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict",
+            "terraform-state-locking",
+            "http-409-conflict-etag",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "mx-06",
+          "query": "how to reduce image CVE surface using Docker BuildKit multi-stage builds",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "docker-multistage-builds"
+          ],
+          "retrieved_doc_ids": [
+            "docker-multistage-builds",
+            "sqlstate-23505-unique",
+            "tls-rx-record-too-long",
+            "webhook-hmac-verification",
+            "blue-green-canary-deploys"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "name": "hybrid_rerank",
+      "overall": {
+        "n": 40,
+        "hit_at_1": 0.875,
+        "hit_at_3": 0.925,
+        "hit_at_5": 0.975,
+        "mrr": 0.9042
+      },
+      "by_query_type": {
+        "exact_term": {
+          "n": 14,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "paraphrase": {
+          "n": 14,
+          "hit_at_1": 0.7857,
+          "hit_at_3": 0.8571,
+          "hit_at_5": 0.9286,
+          "mrr": 0.8274
+        },
+        "multi_hop": {
+          "n": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "mixed": {
+          "n": 6,
+          "hit_at_1": 0.6667,
+          "hit_at_3": 0.8333,
+          "hit_at_5": 1.0,
+          "mrr": 0.7639
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 10.0411,
+        "p95_ms": 18.5438,
+        "min_ms": 3.2284,
+        "max_ms": 28.1676,
+        "n": 120
+      },
+      "per_query": [
+        {
+          "query_id": "et-01",
+          "query": "HTTP 429 MAX_RETRY_ATTEMPTS",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "http-409-conflict-etag",
+            "err-timed-out-client",
+            "tls-rx-record-too-long",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-02",
+          "query": "ERR_TIMED_OUT read_timeout_ms",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-timed-out-client"
+          ],
+          "retrieved_doc_ids": [
+            "err-timed-out-client",
+            "k8s-crashloopbackoff",
+            "blue-green-canary-deploys",
+            "tls-rx-record-too-long",
+            "circuit-breaker-pattern"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-03",
+          "query": "pg_stat_activity pg_cancel_backend",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "postgres-vacuum-bloat",
+            "postgres-wal-replication",
+            "terraform-state-locking",
+            "s3-presigned-urls"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-04",
+          "query": "SQLSTATE 23505",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "sqlstate-23505-unique",
+            "terraform-state-locking",
+            "pg-stat-activity-locks",
+            "circuit-breaker-pattern",
+            "postgres-wal-replication"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-05",
+          "query": "autovacuum_vacuum_scale_factor n_dead_tup",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "postgres-btree-indexes",
+            "postgres-wal-replication",
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-06",
+          "query": "max_slot_wal_keep_size",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-wal-replication",
+            "postgres-vacuum-bloat",
+            "blue-green-canary-deploys",
+            "s3-presigned-urls",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-07",
+          "query": "code_challenge_method=S256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "grpc-deadline-exceeded",
+            "webhook-hmac-verification",
+            "jwt-token-validation",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-08",
+          "query": "OOMKilled SIGKILL 137",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-crashloopbackoff",
+            "pg-stat-activity-locks",
+            "k8s-hpa-autoscaling",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-09",
+          "query": "DEADLINE_EXCEEDED",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "grpc-deadline-exceeded"
+          ],
+          "retrieved_doc_ids": [
+            "grpc-deadline-exceeded",
+            "http-429-rate-limit",
+            "k8s-oomkilled-sigkill",
+            "err-timed-out-client",
+            "postgres-vacuum-bloat"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-10",
+          "query": "EADDRINUSE SO_REUSEADDR",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "eaddrinuse-port-conflict"
+          ],
+          "retrieved_doc_ids": [
+            "eaddrinuse-port-conflict",
+            "postgres-btree-indexes",
+            "k8s-readiness-liveness",
+            "tls-rx-record-too-long",
+            "pg-stat-activity-locks"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-11",
+          "query": "ERR_CONNECTION_REFUSED RST",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "err-connection-refused"
+          ],
+          "retrieved_doc_ids": [
+            "err-connection-refused",
+            "tls-rx-record-too-long",
+            "err-timed-out-client",
+            "pg-stat-activity-locks",
+            "postgres-wal-replication"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-12",
+          "query": "SSL_ERROR_RX_RECORD_TOO_LONG",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "tls-rx-record-too-long"
+          ],
+          "retrieved_doc_ids": [
+            "tls-rx-record-too-long",
+            "err-connection-refused",
+            "postgres-wal-replication",
+            "eaddrinuse-port-conflict",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-13",
+          "query": "PYTHONASYNCIODEBUG=1",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "cors-preflight-config",
+            "s3-presigned-urls",
+            "webhook-hmac-verification",
+            "k8s-hpa-autoscaling"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "et-14",
+          "query": "hmac.compare_digest X-Signature-256",
+          "query_type": "exact_term",
+          "relevant_doc_ids": [
+            "webhook-hmac-verification"
+          ],
+          "retrieved_doc_ids": [
+            "webhook-hmac-verification",
+            "jwt-token-validation",
+            "oauth2-pkce-flow",
+            "postgres-btree-indexes",
+            "structured-logging-trace"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-01",
+          "query": "how do we slow down callers when they hit our quota too fast",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "http-429-rate-limit"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "err-timed-out-client",
+            "http-429-rate-limit",
+            "redis-cache-stampede",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "pp-02",
+          "query": "finding which database session is blocking other queries",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "pg-stat-activity-locks"
+          ],
+          "retrieved_doc_ids": [
+            "pg-stat-activity-locks",
+            "redis-cache-stampede",
+            "redis-eviction-policies",
+            "http-409-conflict-etag",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-03",
+          "query": "table storage keeps growing after lots of row updates and deletes",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-vacuum-bloat"
+          ],
+          "retrieved_doc_ids": [
+            "postgres-vacuum-bloat",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern",
+            "http-409-conflict-etag",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-04",
+          "query": "what order should columns go in when creating a multi-column database key",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-btree-indexes"
+          ],
+          "retrieved_doc_ids": [
+            "idempotency-keys-payments",
+            "err-timed-out-client",
+            "redis-cache-stampede",
+            "docker-multistage-builds",
+            "k8s-crashloopbackoff"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "rr": 0.0
+        },
+        {
+          "query_id": "pp-05",
+          "query": "how do standbys stay synchronized with changes on the primary database",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "postgres-wal-replication"
+          ],
+          "retrieved_doc_ids": [
+            "sqlstate-23505-unique",
+            "http-409-conflict-etag",
+            "blue-green-canary-deploys",
+            "postgres-wal-replication",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "pp-06",
+          "query": "safe way for a mobile app without a secret to sign users in",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "idempotency-keys-payments",
+            "prometheus-alert-slo",
+            "blue-green-canary-deploys",
+            "eaddrinuse-port-conflict"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-07",
+          "query": "stopping forged form submissions sent from another website via browser cookies",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "csrf-samesite-protection"
+          ],
+          "retrieved_doc_ids": [
+            "csrf-samesite-protection",
+            "s3-presigned-urls",
+            "oauth2-pkce-flow",
+            "jwt-token-validation",
+            "err-timed-out-client"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-08",
+          "query": "avoid giving every engineer admin access by scoping permissions to jobs",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "rbac-policy-design"
+          ],
+          "retrieved_doc_ids": [
+            "rbac-policy-design",
+            "jwt-token-validation",
+            "structured-logging-trace",
+            "http-429-rate-limit",
+            "s3-presigned-urls"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-09",
+          "query": "keep a pod out of load balancing during startup without rebooting the process",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "k8s-readiness-liveness"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "err-connection-refused",
+            "eaddrinuse-port-conflict",
+            "k8s-oomkilled-sigkill",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-10",
+          "query": "stop calling a broken third-party vendor so worker threads stay free",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "circuit-breaker-pattern"
+          ],
+          "retrieved_doc_ids": [
+            "circuit-breaker-pattern",
+            "eaddrinuse-port-conflict",
+            "k8s-readiness-liveness",
+            "docker-multistage-builds",
+            "grpc-deadline-exceeded"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-11",
+          "query": "prevent charging a customer credit card twice after a dropped network call",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "idempotency-keys-payments",
+            "postgres-wal-replication",
+            "webhook-hmac-verification",
+            "sqlstate-23505-unique",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-12",
+          "query": "everyone misses the in-memory store simultaneously when a popular key expires",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "redis-cache-stampede"
+          ],
+          "retrieved_doc_ids": [
+            "redis-cache-stampede",
+            "err-timed-out-client",
+            "oauth2-pkce-flow",
+            "idempotency-keys-payments",
+            "jwt-token-validation"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-13",
+          "query": "let users upload huge videos directly to cloud storage without routing through my backend",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "s3-presigned-urls",
+            "prometheus-alert-slo",
+            "python-asyncio-blocking",
+            "pg-stat-activity-locks",
+            "terraform-state-locking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "pp-14",
+          "query": "gradually move a small fraction of production visitors to a new software version",
+          "query_type": "paraphrase",
+          "relevant_doc_ids": [
+            "blue-green-canary-deploys"
+          ],
+          "retrieved_doc_ids": [
+            "blue-green-canary-deploys",
+            "prometheus-alert-slo",
+            "terraform-state-locking",
+            "redis-cache-stampede",
+            "circuit-breaker-pattern"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-01",
+          "query": "preventing double charges when retrying rate-limited POST API calls",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-429-rate-limit",
+            "idempotency-keys-payments"
+          ],
+          "retrieved_doc_ids": [
+            "http-429-rate-limit",
+            "redis-cache-stampede",
+            "http-409-conflict-etag",
+            "err-timed-out-client",
+            "terraform-state-locking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-02",
+          "query": "browser cross-origin uploads to object storage without exposing credentials",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "cors-preflight-config",
+            "s3-presigned-urls"
+          ],
+          "retrieved_doc_ids": [
+            "cors-preflight-config",
+            "s3-presigned-urls",
+            "csrf-samesite-protection",
+            "oauth2-pkce-flow",
+            "prometheus-alert-slo"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-03",
+          "query": "tuning container memory limits and pod autoscaling stabilization during traffic bursts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "k8s-oomkilled-sigkill",
+            "k8s-hpa-autoscaling"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "docker-multistage-builds",
+            "k8s-readiness-liveness",
+            "blue-green-canary-deploys"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-04",
+          "query": "debugging slow requests with distributed trace correlation and event loop starvation",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "structured-logging-trace",
+            "python-asyncio-blocking"
+          ],
+          "retrieved_doc_ids": [
+            "python-asyncio-blocking",
+            "cors-preflight-config",
+            "s3-presigned-urls",
+            "csrf-samesite-protection",
+            "circuit-breaker-pattern"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-05",
+          "query": "securing API authentication with short-lived tokens and public client authorization",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "jwt-token-validation",
+            "oauth2-pkce-flow"
+          ],
+          "retrieved_doc_ids": [
+            "jwt-token-validation",
+            "s3-presigned-urls",
+            "oauth2-pkce-flow",
+            "structured-logging-trace",
+            "http-409-conflict-etag"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mh-06",
+          "query": "stopping concurrent edits from overwriting data in APIs and database inserts",
+          "query_type": "multi_hop",
+          "relevant_doc_ids": [
+            "http-409-conflict-etag",
+            "sqlstate-23505-unique"
+          ],
+          "retrieved_doc_ids": [
+            "http-409-conflict-etag",
+            "redis-cache-stampede",
+            "k8s-crashloopbackoff",
+            "err-timed-out-client",
+            "terraform-state-locking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-01",
+          "query": "why is my pod showing CrashLoopBackOff because the startup takes too long",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "k8s-crashloopbackoff"
+          ],
+          "retrieved_doc_ids": [
+            "k8s-readiness-liveness",
+            "err-connection-refused",
+            "k8s-crashloopbackoff",
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 0.3333333333333333
+        },
+        {
+          "query_id": "mx-02",
+          "query": "how to avoid stale entries during JWKS rotation for RS256 signed tokens",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "jwt-token-validation"
+          ],
+          "retrieved_doc_ids": [
+            "jwt-token-validation",
+            "structured-logging-trace",
+            "redis-eviction-policies",
+            "sqlstate-23505-unique",
+            "err-connection-refused"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-03",
+          "query": "what Redis maxmemory-policy should I pick for an ephemeral cache vs durable queue",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "redis-eviction-policies"
+          ],
+          "retrieved_doc_ids": [
+            "redis-eviction-policies",
+            "redis-cache-stampede",
+            "cors-preflight-config",
+            "http-429-rate-limit",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-04",
+          "query": "why does CoreDNS keep returning NXDOMAIN inside my cluster",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "dns-nxdomain-resolution"
+          ],
+          "retrieved_doc_ids": [
+            "dns-nxdomain-resolution",
+            "err-connection-refused",
+            "structured-logging-trace",
+            "grpc-deadline-exceeded",
+            "python-asyncio-blocking"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        },
+        {
+          "query_id": "mx-05",
+          "query": "stop two engineers from running terraform apply at the same time",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "terraform-state-locking"
+          ],
+          "retrieved_doc_ids": [
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict",
+            "http-409-conflict-etag",
+            "terraform-state-locking",
+            "idempotency-keys-payments"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0.0,
+          "hit_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "rr": 0.25
+        },
+        {
+          "query_id": "mx-06",
+          "query": "how to reduce image CVE surface using Docker BuildKit multi-stage builds",
+          "query_type": "mixed",
+          "relevant_doc_ids": [
+            "docker-multistage-builds"
+          ],
+          "retrieved_doc_ids": [
+            "docker-multistage-builds",
+            "blue-green-canary-deploys",
+            "webhook-hmac-verification",
+            "k8s-crashloopbackoff",
+            "sqlstate-23505-unique"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "rr": 1.0
+        }
+      ]
+    }
+  },
+  "worked_examples": {
+    "hybrid_beat_both": [
+      {
+        "query_id": "pp-13",
+        "query": "let users upload huge videos directly to cloud storage without routing through my backend",
+        "query_type": "paraphrase",
+        "relevant_doc_ids": [
+          "s3-presigned-urls"
+        ],
+        "bm25": {
+          "top3": [
+            "prometheus-alert-slo",
+            "s3-presigned-urls",
+            "blue-green-canary-deploys"
+          ],
+          "first_rank": 2
+        },
+        "vector": {
+          "top3": [
+            "pg-stat-activity-locks",
+            "terraform-state-locking",
+            "s3-presigned-urls"
+          ],
+          "first_rank": 3
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "s3-presigned-urls",
+            "pg-stat-activity-locks",
+            "terraform-state-locking"
+          ],
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "s3-presigned-urls",
+            "prometheus-alert-slo",
+            "python-asyncio-blocking"
+          ],
+          "first_rank": 1
+        }
+      }
+    ],
+    "vector_missed_hybrid_hit": [
+      {
+        "query_id": "mx-05",
+        "query": "stop two engineers from running terraform apply at the same time",
+        "query_type": "mixed",
+        "relevant_doc_ids": [
+          "terraform-state-locking"
+        ],
+        "bm25": {
+          "top3": [
+            "terraform-state-locking",
+            "eaddrinuse-port-conflict",
+            "oauth2-pkce-flow"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "pg-stat-activity-locks",
+            "oauth2-pkce-flow",
+            "webhook-hmac-verification"
+          ],
+          "first_rank": null
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict",
+            "terraform-state-locking"
+          ],
+          "first_rank": 3
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict",
+            "http-409-conflict-etag"
+          ],
+          "first_rank": 4
+        }
+      },
+      {
+        "query_id": "pp-11",
+        "query": "prevent charging a customer credit card twice after a dropped network call",
+        "query_type": "paraphrase",
+        "relevant_doc_ids": [
+          "idempotency-keys-payments"
+        ],
+        "bm25": {
+          "top3": [
+            "idempotency-keys-payments",
+            "err-timed-out-client",
+            "grpc-deadline-exceeded"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "postgres-wal-replication",
+            "http-409-conflict-etag",
+            "webhook-hmac-verification"
+          ],
+          "first_rank": null
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "postgres-wal-replication",
+            "webhook-hmac-verification",
+            "idempotency-keys-payments"
+          ],
+          "first_rank": 3
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "idempotency-keys-payments",
+            "postgres-wal-replication",
+            "webhook-hmac-verification"
+          ],
+          "first_rank": 1
+        }
+      },
+      {
+        "query_id": "pp-14",
+        "query": "gradually move a small fraction of production visitors to a new software version",
+        "query_type": "paraphrase",
+        "relevant_doc_ids": [
+          "blue-green-canary-deploys"
+        ],
+        "bm25": {
+          "top3": [
+            "blue-green-canary-deploys",
+            "redis-cache-stampede",
+            "http-409-conflict-etag"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "prometheus-alert-slo",
+            "redis-eviction-policies",
+            "terraform-state-locking"
+          ],
+          "first_rank": null
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "terraform-state-locking",
+            "prometheus-alert-slo",
+            "redis-cache-stampede"
+          ],
+          "first_rank": 4
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "blue-green-canary-deploys",
+            "prometheus-alert-slo",
+            "terraform-state-locking"
+          ],
+          "first_rank": 1
+        }
+      },
+      {
+        "query_id": "et-04",
+        "query": "SQLSTATE 23505",
+        "query_type": "exact_term",
+        "relevant_doc_ids": [
+          "sqlstate-23505-unique"
+        ],
+        "bm25": {
+          "top3": [
+            "sqlstate-23505-unique",
+            "blue-green-canary-deploys",
+            "circuit-breaker-pattern"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "terraform-state-locking",
+            "sqlstate-23505-unique",
+            "pg-stat-activity-locks"
+          ],
+          "first_rank": 2
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "sqlstate-23505-unique",
+            "terraform-state-locking",
+            "pg-stat-activity-locks"
+          ],
+          "first_rank": 1
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "sqlstate-23505-unique",
+            "terraform-state-locking",
+            "pg-stat-activity-locks"
+          ],
+          "first_rank": 1
+        }
+      }
+    ],
+    "hybrid_hurt_vs_best_single": [
+      {
+        "query_id": "et-01",
+        "query": "HTTP 429 MAX_RETRY_ATTEMPTS",
+        "query_type": "exact_term",
+        "relevant_doc_ids": [
+          "http-429-rate-limit"
+        ],
+        "bm25": {
+          "top3": [
+            "http-429-rate-limit",
+            "http-409-conflict-etag",
+            "err-timed-out-client"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "http-409-conflict-etag",
+            "err-timed-out-client",
+            "http-429-rate-limit"
+          ],
+          "first_rank": 3
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "http-409-conflict-etag",
+            "http-429-rate-limit",
+            "err-timed-out-client"
+          ],
+          "first_rank": 2
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "http-429-rate-limit",
+            "http-409-conflict-etag",
+            "err-timed-out-client"
+          ],
+          "first_rank": 1
+        }
+      },
+      {
+        "query_id": "mx-01",
+        "query": "why is my pod showing CrashLoopBackOff because the startup takes too long",
+        "query_type": "mixed",
+        "relevant_doc_ids": [
+          "k8s-crashloopbackoff"
+        ],
+        "bm25": {
+          "top3": [
+            "k8s-readiness-liveness",
+            "k8s-hpa-autoscaling",
+            "k8s-crashloopbackoff"
+          ],
+          "first_rank": 3
+        },
+        "vector": {
+          "top3": [
+            "k8s-hpa-autoscaling",
+            "k8s-oomkilled-sigkill",
+            "k8s-readiness-liveness"
+          ],
+          "first_rank": 5
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "k8s-hpa-autoscaling",
+            "k8s-readiness-liveness",
+            "k8s-oomkilled-sigkill"
+          ],
+          "first_rank": 4
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "k8s-readiness-liveness",
+            "err-connection-refused",
+            "k8s-crashloopbackoff"
+          ],
+          "first_rank": 3
+        }
+      },
+      {
+        "query_id": "mx-03",
+        "query": "what Redis maxmemory-policy should I pick for an ephemeral cache vs durable queue",
+        "query_type": "mixed",
+        "relevant_doc_ids": [
+          "redis-eviction-policies"
+        ],
+        "bm25": {
+          "top3": [
+            "redis-eviction-policies",
+            "redis-cache-stampede",
+            "cors-preflight-config"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "redis-cache-stampede",
+            "redis-eviction-policies",
+            "jwt-token-validation"
+          ],
+          "first_rank": 2
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "redis-cache-stampede",
+            "redis-eviction-policies",
+            "http-429-rate-limit"
+          ],
+          "first_rank": 2
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "redis-eviction-policies",
+            "redis-cache-stampede",
+            "cors-preflight-config"
+          ],
+          "first_rank": 1
+        }
+      },
+      {
+        "query_id": "mx-05",
+        "query": "stop two engineers from running terraform apply at the same time",
+        "query_type": "mixed",
+        "relevant_doc_ids": [
+          "terraform-state-locking"
+        ],
+        "bm25": {
+          "top3": [
+            "terraform-state-locking",
+            "eaddrinuse-port-conflict",
+            "oauth2-pkce-flow"
+          ],
+          "first_rank": 1
+        },
+        "vector": {
+          "top3": [
+            "pg-stat-activity-locks",
+            "oauth2-pkce-flow",
+            "webhook-hmac-verification"
+          ],
+          "first_rank": null
+        },
+        "hybrid_rrf": {
+          "top3": [
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict",
+            "terraform-state-locking"
+          ],
+          "first_rank": 3
+        },
+        "hybrid_rerank": {
+          "top3": [
+            "oauth2-pkce-flow",
+            "eaddrinuse-port-conflict",
+            "http-409-conflict-etag"
+          ],
+          "first_rank": 4
+        }
+      }
+    ]
+  },
+  "sample_grounded_answer": {
+    "query": "why is my pod showing CrashLoopBackOff because the startup takes too long",
+    "answer": "Never fail a liveness probe solely because an external downstream dependency is unreachable, or you will trigger cascading restarts across the whole fleet. [k8s-readiness-liveness] A readinessProbe removes a pod from Service endpoints when it cannot handle traffic, while a livenessProbe restarts a wedged container process. [k8s-readiness-liveness] Keep readiness checks lightweight, such as confirming local worker pools and critical startup state. [k8s-readiness-liveness]",
+    "citations": [
+      {
+        "doc_id": "k8s-readiness-liveness",
+        "title": "Separating Readiness and Liveness Probes"
+      }
+    ]
+  }
+}

@@ -89,6 +89,7 @@ def _select_worked_examples(
     rerank_pq = {r["query_id"]: r for r in results_by_name["hybrid_rerank"]["per_query"]}
 
     vector_missed_hybrid_hit: list[dict[str, Any]] = []
+    hybrid_beat_both: list[dict[str, Any]] = []
     hybrid_tied_or_hurt: list[dict[str, Any]] = []
 
     def _pack(qid: str) -> dict[str, Any]:
@@ -132,19 +133,23 @@ def _select_worked_examples(
             vector_missed_hybrid_hit.append(_pack(qid))
 
         best_single = max(b_rr, v_rr)
-        if h_rr < best_single:
+        if h_rr > best_single:
+            hybrid_beat_both.append(_pack(qid))
+        elif h_rr < best_single:
             hybrid_tied_or_hurt.append(_pack(qid))
 
     # Prioritize cases where vector missed top-5 completely first
     vector_missed_hybrid_hit.sort(
         key=lambda ex: (
-            0 if ex["vector"]["first_rank"] is None else ex["vector"]["first_rank"] * -1,
+            0 if ex["vector"]["first_rank"] is None else 1,
             ex["query_id"],
         )
     )
+    hybrid_beat_both.sort(key=lambda ex: ex["query_id"])
     hybrid_tied_or_hurt.sort(key=lambda ex: ex["query_id"])
 
     return {
+        "hybrid_beat_both": hybrid_beat_both[:4],
         "vector_missed_hybrid_hit": vector_missed_hybrid_hit[:4],
         "hybrid_hurt_vs_best_single": hybrid_tied_or_hurt[:4],
     }
@@ -193,6 +198,21 @@ def _format_text_report(payload: dict[str, Any]) -> str:
                 f"  {name:<16} n={int(bt['n']):<2}  Hit@1={bt['hit_at_1']:.3f}  "
                 f"Hit@3={bt['hit_at_3']:.3f}  Hit@5={bt['hit_at_5']:.3f}  MRR={bt['mrr']:.3f}"
             )
+
+    lines.append("")
+    lines.append("Side-by-Side Worked Examples: Hybrid RRF Beat Both Single Retrievers")
+    lines.append("-" * 72)
+    beat = payload["worked_examples"]["hybrid_beat_both"]
+    if not beat:
+        lines.append("- None on this question set.")
+    else:
+        for ex in beat:
+            lines.append(f"- {ex['query_id']} ({ex['query_type']}): \"{ex['query']}\"")
+            lines.append(f"  expected:      {ex['relevant_doc_ids']}")
+            lines.append(f"  bm25:          rank={ex['bm25']['first_rank']} top3={ex['bm25']['top3']}")
+            lines.append(f"  vector:        rank={ex['vector']['first_rank']} top3={ex['vector']['top3']}")
+            lines.append(f"  hybrid_rrf:    rank={ex['hybrid_rrf']['first_rank']} top3={ex['hybrid_rrf']['top3']}")
+            lines.append(f"  hybrid_rerank: rank={ex['hybrid_rerank']['first_rank']} top3={ex['hybrid_rerank']['top3']}")
 
     lines.append("")
     lines.append("Side-by-Side Worked Examples: Vector Missed, Hybrid Hit")
