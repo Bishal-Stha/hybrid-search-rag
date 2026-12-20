@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Enforce README.md as sole markdown file
+        run: |
+          ! (git ls-files '*.md' '**/*.md' | grep -vx 'README.md')
+
+      - name: Run unit tests
+        run: pytest --cov=app --cov=benchmark --cov-report=term-missing
+
+      - name: Smoke-run benchmark
+        run: python -m benchmark.run --output-dir /tmp/bench_ci --warmup 2 --repeats 1
